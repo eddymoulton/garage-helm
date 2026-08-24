@@ -1,0 +1,26 @@
+apiVersion: v1
+entries:
+  garage:
+  - apiVersion: v2
+    appVersion: v2.3.0
+    created: "2026-08-24T12:03:10.30660213Z"
+    description: S3-compatible object store for small self-hosted geo-distributed
+      deployments.
+    digest: d8ccbe22d03b59c863aa937b2ed7c645b48415cd600c50489a4abe822ba3961e
+    home: https://garagehq.deuxfleurs.fr/
+    icon: https://garagehq.deuxfleurs.fr/images/garage-logo.svg
+    keywords:
+    - geo-distributed
+    - read-after-write-consistency
+    - s3-compatible
+    maintainers:
+    - name: alvsanand
+    name: garage
+    sources:
+    - https://git.deuxfleurs.fr/Deuxfleurs/garage.git
+    - https://github.com/datahub-local/garage-helm/garage
+    type: application
+    urls:
+    - https://github.com/eddymoulton/garage-helm/releases/download/garage-0.7.1-em.1/garage-0.7.1-em.1.tgz
+    version: 0.7.1-em.1
+generated: "2026-08-24T12:03:10.306607668Z"
