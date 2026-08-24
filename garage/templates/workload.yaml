@@ -5,6 +5,9 @@ metadata:
   labels:
     {{- include "garage.labels" . | nindent 4 }}
 spec:
+  {{- if ne (toString .Values.deployment.revisionHistoryLimit) "" }}
+  revisionHistoryLimit: {{ .Values.deployment.revisionHistoryLimit }}
+  {{- end }}
   selector:
     matchLabels:
       {{- include "garage.selectorLabels" . | nindent 6 }}
@@ -17,7 +20,9 @@ spec:
     metadata:
       annotations:
         checksum/config: {{ include "garage.config.content" . | sha256sum }}
+        {{- if .Values.garage.secret.create }}
         checksum/secret: {{ include "garage.secret.content" . | sha256sum }}
+        {{- end }}
       {{- with .Values.podAnnotations }}
         {{- toYaml . | nindent 8 }}
       {{- end }}
@@ -119,7 +124,9 @@ spec:
       {{- end }}
   {{- if and .Values.persistence.enabled (eq .Values.deployment.kind "StatefulSet") }}
   volumeClaimTemplates:
-  - metadata:
+  - apiVersion: v1
+    kind: PersistentVolumeClaim
+    metadata:
       name: meta
     spec:
       accessModes: [ "ReadWriteOnce" ]
@@ -129,7 +136,9 @@ spec:
       resources:
         requests:
           storage: {{ .Values.persistence.meta.size | quote }}
-  - metadata:
+  - apiVersion: v1
+    kind: PersistentVolumeClaim
+    metadata:
       name: data
     spec:
       accessModes: [ "ReadWriteOnce" ]

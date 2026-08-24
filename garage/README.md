@@ -50,6 +50,7 @@ S3-compatible object store for small self-hosted geo-distributed deployments.
 | deployment.kind | string | `"StatefulSet"` | Switchable to DaemonSet |
 | deployment.podManagementPolicy | string | `"OrderedReady"` | If using statefulset, allow Parallel or OrderedReady (default) |
 | deployment.replicaCount | int | `3` | Number of StatefulSet replicas/garage nodes to start |
+| deployment.revisionHistoryLimit | string | `""` | Number of old ReplicaSets/ControllerRevisions to retain |
 | environment | object | `{}` |  |
 | extraResources | list | `[]` | Extra resources to deploy |
 | extraVolumeMounts | object | `{}` |  |
