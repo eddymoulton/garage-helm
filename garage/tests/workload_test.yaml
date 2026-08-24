@@ -40,6 +40,27 @@ tests:
           path: spec.podManagementPolicy
           value: Parallel
 
+  - it: should not set revisionHistoryLimit by default
+    asserts:
+      - notExists:
+          path: spec.revisionHistoryLimit
+
+  - it: should set revisionHistoryLimit when specified
+    set:
+      deployment.revisionHistoryLimit: 3
+    asserts:
+      - equal:
+          path: spec.revisionHistoryLimit
+          value: 3
+
+  - it: should set revisionHistoryLimit when explicitly zero
+    set:
+      deployment.revisionHistoryLimit: 0
+    asserts:
+      - equal:
+          path: spec.revisionHistoryLimit
+          value: 0
+
   # Image configuration tests
   - it: should use default image repository and tag from Chart.AppVersion
     asserts:
@@ -311,6 +332,21 @@ tests:
           path: spec.volumeClaimTemplates[1].spec.resources.requests.storage
           value: 1Gi
 
+  - it: should set apiVersion and kind on volume claim templates
+    asserts:
+      - equal:
+          path: spec.volumeClaimTemplates[0].apiVersion
+          value: v1
+      - equal:
+          path: spec.volumeClaimTemplates[0].kind
+          value: PersistentVolumeClaim
+      - equal:
+          path: spec.volumeClaimTemplates[1].apiVersion
+          value: v1
+      - equal:
+          path: spec.volumeClaimTemplates[1].kind
+          value: PersistentVolumeClaim
+
   - it: should set custom storage sizes
     set:
       persistence.meta.size: 500Mi
@@ -485,6 +521,21 @@ tests:
           content:
             prometheus.io/scrape: "true"
             prometheus.io/port: "3903"
+
+  - it: should set checksum/secret when the chart creates the secret
+    asserts:
+      - exists:
+          path: spec.template.metadata.annotations["checksum/secret"]
+
+  - it: should not set checksum/secret when using an existing secret
+    set:
+      garage.secret.create: false
+      garage.secret.name: existing-secret
+    asserts:
+      - notExists:
+          path: spec.template.metadata.annotations["checksum/secret"]
+      - exists:
+          path: spec.template.metadata.annotations["checksum/config"]
 
   # Name override tests
   - it: should use fullname override
