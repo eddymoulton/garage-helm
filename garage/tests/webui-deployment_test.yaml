@@ -457,6 +457,24 @@ tests:
           content:
             custom-annotation: value
 
+  - it: should set checksum/secret when the chart creates the secret
+    set:
+      webui.enabled: true
+    asserts:
+      - exists:
+          path: spec.template.metadata.annotations["checksum/secret"]
+
+  - it: should not set checksum/secret when using an existing secret
+    set:
+      webui.enabled: true
+      garage.secret.create: false
+      garage.secret.name: existing-secret
+    asserts:
+      - notExists:
+          path: spec.template.metadata.annotations["checksum/secret"]
+      - exists:
+          path: spec.template.metadata.annotations["checksum/config"]
+
   - it: should include custom common labels
     set:
       webui.enabled: true

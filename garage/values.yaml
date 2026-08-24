@@ -98,6 +98,8 @@ deployment:
   replicaCount: 3
   # -- If using statefulset, allow Parallel or OrderedReady (default)
   podManagementPolicy: OrderedReady
+  # -- Number of old ReplicaSets/ControllerRevisions to retain
+  revisionHistoryLimit: ""
 
 image:
   # -- default to Docker image
