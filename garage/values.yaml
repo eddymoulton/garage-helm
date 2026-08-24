@@ -383,6 +383,12 @@ clusterConfig:
   # -- Extra commands to run
   extraCommands: []
 
+  healthCheck:
+    # -- Number of times the job polls the admin API `/health` endpoint before failing
+    retries: 30
+    # -- Seconds to wait between health poll attempts
+    intervalSeconds: 5
+
   image:
     # -- Image to use for the configuration job (defaults to the same as garage)
     repository: ""
